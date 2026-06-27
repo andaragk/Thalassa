@@ -1,0 +1,14 @@
+package me.andaragk.thalassa.client.surface;
+
+public record OceanSurfaceSample(
+        int x,
+        float y,
+        int z,
+        int size,
+        int depth,
+        int shoreDistance,
+        float waveStrength,
+        float directionX,
+        float directionZ
+) {
+}

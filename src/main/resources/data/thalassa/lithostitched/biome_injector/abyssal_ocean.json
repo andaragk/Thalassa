@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "lithostitched"
+    }
+  ],
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "targets": "minecraft:deep_ocean",
+  "replacement": "thalassa:abyssal_ocean",
+  "parameters": {
+    "thalassa:abyssal_ocean_region": {
+      "min_inclusive": 0.5,
+      "max_inclusive": 1.0
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "thalassa:abyssal_ocean",
+    "thalassa:cold_abyssal_ocean",
+    "thalassa:frozen_abyssal_ocean",
+    "thalassa:lukewarm_abyssal_ocean"
+  ]
+}
