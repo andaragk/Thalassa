@@ -10,6 +10,13 @@ Version: `0.3.5`
 
 This is an early test build for Minecraft `1.21.1` on NeoForge. The core immersion features are usable, while the abyssal worldgen layer is still experimental and should be tested on new worlds or newly generated chunks.
 
+## Requirements
+
+- Minecraft `1.21.1`
+- NeoForge `21.1.x`
+- Physis API `0.0.1-alpha`
+- Lithostitched, required for the optional deep-ocean and abyssal-ocean worldgen features.
+
 ## Features
 
 - Client-side underwater depth tracking.
@@ -21,15 +28,18 @@ This is an early test build for Minecraft `1.21.1` on NeoForge. The core immersi
   - Hadal: 111+ blocks below the surface.
 - Progressive vanilla underwater fog and visibility changes.
 - Smooth fog transitions when entering, leaving, or descending through water.
-- Experimental client-side visual wave prototype.
 - Optional Calm Bubbles behavior: bubble columns stay visible but no longer push or pull entities.
 - Physis API alpha integration for publishing ocean immersion state.
+- Shader diagnostic overlay for checking depth, fog values, and active shader state.
+- Optional true deep ocean worldgen for deeper vanilla deep-ocean biomes.
+- Optional abyssal ocean biome variants with broader abyssal basin regions.
+- Ocean monuments are blocked from abyssal ocean biomes while abyssal oceans remain tagged as deep oceans.
 
 ## Surface Waves
 
-The first `0.3.x` surface module includes an experimental animated wave prototype around the player.
+Surface waves are currently a work-in-progress research module, not a finished visual feature.
 
-The first overlay proved that Thalassa can animate water-adjacent visuals, but it was too detached from the real water surface. Version `0.3.3` starts rebuilding the surface module around separate layers:
+The current `0.3.x` work has validated the calculation side:
 
 - surface sampling;
 - water depth estimation;
@@ -37,7 +47,7 @@ The first overlay proved that Thalassa can animate water-adjacent visuals, but i
 - directional procedural waves;
 - rendering.
 
-This is still not the final Physics-Mod-style ocean renderer, but the calculations are now separated from the renderer so future shader-aware or mesh-based rendering can reuse them.
+The current visual overlay is still a prototype and can appear as a visible layer near the water surface. It is useful for testing wave logic, but it is not the final ocean renderer. The next step is a shader-aware or mesh-based rendering approach that can reuse the validated sampling and wave calculations without exposing that test layer.
 
 - `enable_surface_waves`
   - Legacy name for the first prototype.
@@ -50,7 +60,7 @@ This is still not the final Physics-Mod-style ocean renderer, but the calculatio
   - Does not modify collisions, hitboxes, water physics, or server state.
 
 - `enable_surface_waves_v2`
-  - Enables the current `0.3.x` visual wave prototype.
+  - Enables the current `0.3.x` visual wave prototype for testing.
   - Uses depth and shore distance so waves are calmer near shallow/coastal water and stronger offshore.
   - Version `0.3.5` smooths the coast-to-offshore transition and gives open water a taller, slower swell for testing.
 
