@@ -1,10 +1,12 @@
 package me.andaragk.thalassa.client.depth;
 
-import me.andaragk.thalassa.config.ThalassaClientConfig;
+import me.andaragk.topos.api.context.Topos;
+import me.andaragk.topos.api.context.ToposContext;
+import me.andaragk.topos.api.liquid.LiquidType;
+import me.andaragk.topos.api.liquid.WaterBodyType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 
 public final class WaterDepthAnalyzer {
     private WaterDepthAnalyzer() {
@@ -15,31 +17,31 @@ public final class WaterDepthAnalyzer {
             return WaterDepthState.DRY;
         }
 
-        Level level = player.level();
-        int eyeY = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ()).getY();
-        int surfaceY = findSurfaceY(level, player, eyeY);
-        int depth = Math.max(0, surfaceY - eyeY);
-
-        return new WaterDepthState(true, surfaceY, eyeY, depth, DepthZone.fromDepth(depth));
-    }
-
-    private static int findSurfaceY(Level level, Player player, int eyeY) {
-        int maxY = Math.min(level.getMaxBuildHeight() - 1, eyeY + ThalassaClientConfig.maxSurfaceSearchDistance);
-        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos(
-                (int) Math.floor(player.getX()),
-                eyeY,
-                (int) Math.floor(player.getZ())
-        );
-
-        int lastWaterY = eyeY;
-        for (int y = eyeY; y <= maxY; y++) {
-            cursor.setY(y);
-            if (!level.getFluidState(cursor).is(FluidTags.WATER)) {
-                return lastWaterY + 1;
-            }
-            lastWaterY = y;
+        BlockPos eyePos = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ());
+        ToposContext context = Topos.contextAt(player.level(), eyePos);
+        if (context.liquidContext().type() != LiquidType.WATER || context.liquidContext().waterBodyType() != WaterBodyType.OCEANIC) {
+            return WaterDepthState.DRY;
         }
 
-        return lastWaterY;
+        int eyeY = eyePos.getY();
+        int surfaceY = context.liquidContext().waterSurfaceY().orElse(eyeY);
+        int depth = context.liquidContext().depthBelowWaterSurface().orElse(Math.max(0, surfaceY - eyeY));
+        DepthZone zone = context.depthBand()
+                .map(band -> zoneFromToposBand(band.name(), depth))
+                .orElseGet(() -> DepthZone.fromDepth(depth));
+
+        return new WaterDepthState(true, surfaceY, eyeY, depth, zone);
+    }
+
+    private static DepthZone zoneFromToposBand(String bandName, int depth) {
+        return switch (bandName) {
+            case "surface" -> DepthZone.SURFACE;
+            case "littoral_epipelagic" -> DepthZone.LITTORAL;
+            case "mesopelagic_bathyal" -> DepthZone.BATHYAL;
+            case "bathypelagic_midnight" -> DepthZone.MIDNIGHT;
+            case "abyssopelagic" -> DepthZone.ABYSSAL;
+            case "hadal" -> DepthZone.HADAL;
+            default -> DepthZone.fromDepth(depth);
+        };
     }
 }

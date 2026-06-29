@@ -28,7 +28,13 @@ side = "BOTH"
 [[dependencies."${mod_id}"]]
 modId = "physisapi"
 type = "required"
-versionRange = "[0.0.1-alpha,)"
+versionRange = "[0.0.2,)"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "toposcore"
+type = "required"
+versionRange = "[0.1.1,)"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]

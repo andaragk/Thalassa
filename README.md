@@ -6,7 +6,7 @@ The mod focuses on perception: underwater visibility, depth, fog, light, isolati
 
 ## Current Status
 
-Version: `0.3.5`
+Version: `0.4.0`
 
 This is an early test build for Minecraft `1.21.1` on NeoForge. The core immersion features are usable, while the abyssal worldgen layer is still experimental and should be tested on new worlds or newly generated chunks.
 
@@ -14,12 +14,13 @@ This is an early test build for Minecraft `1.21.1` on NeoForge. The core immersi
 
 - Minecraft `1.21.1`
 - NeoForge `21.1.x`
-- Physis API `0.0.1-alpha`
+- Topos Core `0.1.1`
+- Physis API `0.0.2`
 - Lithostitched, required for the optional deep-ocean and abyssal-ocean worldgen features.
 
 ## Features
 
-- Client-side underwater depth tracking.
+- Client-side oceanic underwater depth tracking through Topos Core.
 - Depth-based immersion zones:
   - Littoral / epipelagic: 1-15 blocks below the surface.
   - Mesopelagic / bathyal: 16-45 blocks below the surface.
@@ -29,7 +30,8 @@ This is an early test build for Minecraft `1.21.1` on NeoForge. The core immersi
 - Progressive vanilla underwater fog and visibility changes.
 - Smooth fog transitions when entering, leaving, or descending through water.
 - Optional Calm Bubbles behavior: bubble columns stay visible but no longer push or pull entities.
-- Physis API alpha integration for publishing ocean immersion state.
+- Topos Core integration for spatial, liquid, water-body and oceanic depth context.
+- Physis API integration for publishing ocean immersion state.
 - Shader diagnostic overlay for checking depth, fog values, and active shader state.
 - Optional true deep ocean worldgen for deeper vanilla deep-ocean biomes.
 - Optional abyssal ocean biome variants with broader abyssal basin regions.
@@ -62,7 +64,7 @@ The current visual overlay is still a prototype and can appear as a visible laye
 - `enable_surface_waves_v2`
   - Enables the current `0.3.x` visual wave prototype for testing.
   - Uses depth and shore distance so waves are calmer near shallow/coastal water and stronger offshore.
-  - Version `0.3.5` smooths the coast-to-offshore transition and gives open water a taller, slower swell for testing.
+- Version `0.4.0` uses Topos Core for the main oceanic immersion context while the visual overlay remains experimental.
 
 - `surface_wave_height`
   - Controls the vertical amplitude of the visual waves.
@@ -121,6 +123,14 @@ The current fog system modifies the vanilla/NeoForge fog pipeline. Shader packs 
 Observed shader darkening at depth should be treated cautiously until tested with controlled comparisons: same location, same time, same depth, shader on/off, with screenshots or video.
 
 The client config includes `enable_shader_diagnostic_overlay`, which displays the current Thalassa depth, computed fog values, and Physis/Iris shader state while underwater. This helps separate "Thalassa is applying its fog profile" from "the active shader pack visually uses or ignores that profile".
+
+## Topos Core Notes
+
+Thalassa `0.4.0` consumes Topos Core for the player's spatial and liquid context.
+
+Topos Core distinguishes oceanic, river, aquifer and generic water. Thalassa applies its ocean immersion profile when Topos reports `liquidType = WATER` and `waterBodyType = OCEANIC`. Other water contexts are treated cautiously for now and are not forced through the full oceanic immersion path.
+
+Physis API `0.0.2` remains the publication bridge for ocean immersion state and natural/perceptive conditions, while depth profiles and bands are owned conceptually by Topos Core.
 
 ## Design Boundaries
 

@@ -10,6 +10,7 @@ import me.andaragk.physis.api.ocean.OceanCondition;
 import me.andaragk.physis.api.ocean.OceanDepthBand;
 import me.andaragk.physis.api.ocean.OceanImmersionState;
 import me.andaragk.physis.api.ocean.PhysisOcean;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -38,6 +39,8 @@ public final class PhysisOceanBridge {
                 state.surfaceY(),
                 state.eyeY(),
                 state.depth(),
+                ResourceLocation.fromNamespaceAndPath("toposcore", "oceanic"),
+                ResourceLocation.fromNamespaceAndPath("toposcore", "oceanic/" + state.zone().id()),
                 band,
                 normalizedDepth,
                 darknessFor(band),
